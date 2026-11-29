@@ -288,6 +288,67 @@
   .hw { background:#FFF8D6; border-left:4px solid var(--amber); padding:0.85rem 1rem; }
   .hw h4 { color:#8A5A00; border-bottom-color:rgba(0,0,0,0.15); }
 
+  /* ─── ART SECTION EXTRAS ──────────────────────── */
+  .art-fig { margin:1.2rem 0 1.4rem; background:var(--paper); border:2.5px solid #000; box-shadow:5px 5px 0 rgba(0,0,0,0.5); padding:0.6rem; }
+  .art-fig img { display:block; width:100%; max-width:420px; height:auto; margin:0 auto; }
+  .art-fig figcaption { font-size:0.82rem; line-height:1.5; color:#333; margin-top:0.6rem; }
+  .art-sec { margin-top:1.3rem; }
+  .art-sec h3 {
+    font-family:'Oswald',sans-serif; font-size:0.9rem; letter-spacing:1.8px;
+    text-transform:uppercase; color:hsl(var(--hue) 70% 72%); margin-bottom:0.5rem;
+  }
+  .art-sec p { font-size:0.95rem; line-height:1.7; color:var(--dim); }
+  .art-sec p + p { margin-top:0.7rem; }
+  .vocab span em { font-style:normal; font-weight:400; color:#555; font-size:0.82rem; margin-left:0.2rem; }
+  .colour-note { font-size:0.86rem; line-height:1.6; color:var(--faint); margin-top:0.8rem; }
+
+  /* ─── FLASHCARDS ──────────────────────────────── */
+  .fc-wrap { margin-top:0.6rem; }
+  .fc-card {
+    display:block; width:100%; min-height:210px; background:transparent; border:0; padding:0;
+    cursor:pointer; perspective:1000px; text-align:left; color:inherit; font:inherit;
+  }
+  .fc-card:focus-visible, .fc-bar button:focus-visible { outline:3px solid var(--yellow); outline-offset:3px; }
+  .fc-inner {
+    display:block; position:relative; width:100%; min-height:210px;
+    transition:transform 0.45s; transform-style:preserve-3d;
+  }
+  .fc-card.flipped .fc-inner { transform:rotateY(180deg); }
+  .fc-face {
+    display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;
+    position:absolute; inset:0; padding:1.4rem 1.2rem;
+    backface-visibility:hidden; -webkit-backface-visibility:hidden;
+    border:2.5px solid #000; box-shadow:6px 6px 0 rgba(0,0,0,0.55);
+  }
+  .fc-front { background:var(--paper); color:var(--dark); }
+  .fc-back { background:var(--yellow); color:var(--dark); transform:rotateY(180deg); }
+  .fc-word {
+    font-family:'Oswald',sans-serif; font-weight:700; font-size:clamp(1.5rem,6vw,2.1rem);
+    letter-spacing:1px; text-transform:uppercase; line-height:1.15;
+  }
+  .fc-hint {
+    margin-top:0.9rem; font-family:'Oswald',sans-serif; font-size:0.68rem;
+    letter-spacing:2px; text-transform:uppercase; color:#666;
+  }
+  .fc-en {
+    font-family:'Oswald',sans-serif; font-weight:600; font-size:clamp(1.2rem,5vw,1.6rem);
+    letter-spacing:0.5px; text-transform:uppercase; line-height:1.2;
+  }
+  .fc-ex { margin-top:0.9rem; font-style:italic; font-size:0.95rem; color:#333; }
+  .fc-bar { display:flex; align-items:center; justify-content:space-between; gap:0.6rem; flex-wrap:wrap; margin-top:1rem; }
+  .fc-bar button {
+    font-family:'Oswald',sans-serif; font-weight:700; font-size:0.74rem; letter-spacing:2px;
+    text-transform:uppercase; background:var(--violet); color:var(--paper);
+    border:2.5px solid #000; padding:0.65rem 1rem; cursor:pointer; box-shadow:3px 3px 0 rgba(0,0,0,0.55);
+    transition:background 0.15s, color 0.15s;
+  }
+  .fc-bar button:hover { background:var(--yellow); color:var(--dark); }
+  .fc-count { font-family:'Oswald',sans-serif; letter-spacing:2px; font-size:0.8rem; color:var(--dim); }
+  @media (prefers-reduced-motion:reduce) {
+    .fc-inner { transition:none; }
+    .fc-bar button { transition:none; }
+  }
+
   /* ─── FOOTER ──────────────────────────────────── */
   footer {
     text-align:center; padding:2.5rem 1.25rem 3.5rem;
@@ -371,9 +432,33 @@
   <section id="art">
     <div class="how">
       <h2>This week's painting</h2>
+      <figure class="art-fig">
+        <img src="/students/chimgee/img/degas-dancers-backstage.webp" alt="Painting by Edgar Degas: dancers in pink tutus in the wings, among green leaves, with a dark figure at the right edge." loading="lazy"/>
+        <figcaption>Edgar Degas, <em>Dancers Backstage</em>, 1876/1883 · National Gallery of Art, Washington. On loan to the Mint Museum Uptown, Charlotte.</figcaption>
+      </figure>
       <p><em>Dancers Backstage</em> (in French, <em>Danseuses dans les coulisses</em>), by the French painter Edgar Degas (1834–1917). Oil on canvas, 1876/1883. It is on display at the Mint Museum Uptown in Charlotte, on loan from the National Gallery of Art.</p>
       <p>On Friday we'll read a short text about it in French, look at it together, and talk about what you see.</p>
       <p><a class="accent" href="https://www.mintmuseum.org/exhibition/across-the-nation-masterpieces-from-the-national-gallery-of-art/" target="_blank" rel="noopener noreferrer">See it on the Mint's page</a></p>
+      <div class="art-sec">
+        <h3>Impressionism, in brief</h3>
+        <p>Impressionism was a movement of French painters in the 1870s and 1880s. They often worked outdoors, tried to catch light as it changed, and left their brushstrokes visible instead of smoothing them away. The name comes from Claude Monet's <em>Impression, Sunrise</em> (1872), which a critic mocked in 1874.</p>
+      </div>
+      <div class="art-sec">
+        <h3>Degas and the ballet</h3>
+        <p>Degas exhibited with the Impressionists, but he preferred to be called a realist. Ballet was his great subject. He drew and painted the dancers of the Paris Opera at practice, in class and on stage, and he was just as interested in the moments in between: stretching, resting, waiting in the wings.</p>
+        <p>He often cut his figures off at the edge of the frame, the way a photograph does. That is part of why this painting feels like a glimpse of something you weren't meant to see.</p>
+      </div>
+      <div class="art-sec">
+        <h3>Colours in the painting</h3>
+        <div class="vocab">
+          <span>rose <em>pink</em></span><span>vert <em>green</em></span><span>noir <em>black</em></span>
+          <span>blanc <em>white</em></span><span>gris <em>grey</em></span><span>bleu <em>blue</em></span>
+          <span>jaune <em>yellow</em></span><span>rouge <em>red</em></span><span>orange <em>orange</em></span>
+          <span>violet <em>purple</em></span><span>marron <em>brown</em></span><span>beige <em>beige</em></span>
+          <span>clair <em>light</em></span><span>foncé <em>dark</em></span>
+        </div>
+        <p class="colour-note">Colour words agree with the noun: <em>une jupe rose</em>, <em>des feuilles vertes</em>. Orange and marron don't change: <em>une robe orange</em>, <em>des chaussures marron</em>. In this painting: <em>des tutus roses</em>, <em>beaucoup de vert</em>, <em>une silhouette sombre à droite</em>.</p>
+      </div>
       <span class="tool-lab" style="margin-top:1rem">Vocabulaire · section 2</span>
       <div class="vocab">
         <span>un tableau</span><span>un peintre</span><span>une danseuse</span>
@@ -509,6 +594,41 @@
     </div>
     <!-- NICOLE: eight starting targets for a returning learner working on
          speech AND writing. Adjust after you've heard her level in Lesson 01. -->
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       FLASHCARDS  ·  LESSON 01 WORDS
+       From the packet's "Vocabulaire utile" table and the expressions
+       on page 3. Add the next lesson's words here as cards.
+       ══════════════════════════════════════════════ -->
+  <section id="cards">
+    <div class="how">
+      <h2>Flashcards · Lesson 01 words</h2>
+      <p>Tap a card to flip it. Say the French out loud before you flip, then check yourself.
+      Use Next to move on, and Shuffle for a new order.</p>
+      <div class="fc-wrap">
+        <button class="fc-card" id="fc-card" type="button" aria-label="Flashcard. Tap to flip.">
+          <span class="fc-inner">
+            <span class="fc-face fc-front">
+              <span class="fc-word" id="fc-fr"></span>
+              <span class="fc-hint">tap to flip</span>
+            </span>
+            <span class="fc-face fc-back">
+              <span class="fc-en" id="fc-en"></span>
+              <span class="fc-ex" id="fc-ex"></span>
+            </span>
+          </span>
+        </button>
+        <div class="fc-bar">
+          <button type="button" id="fc-prev">← Prev</button>
+          <span class="fc-count" id="fc-count" aria-live="polite"></span>
+          <button type="button" id="fc-next">Next →</button>
+        </div>
+        <div class="fc-bar" style="justify-content:center">
+          <button type="button" id="fc-shuffle">Shuffle</button>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- ══════════════════════════════════════════════
@@ -648,6 +768,60 @@
   </div>
   <p class="priv">This page is private and unlisted. It isn't linked from the site or shown in search results.</p>
 </footer>
+
+<script>
+(function () {
+  var cards = [
+    ["une journée bien remplie", "a busy day", "Ma semaine a été bien remplie."],
+    ["ralentir", "to slow down", "Je dois ralentir un peu."],
+    ["une balade", "a walk (se promener: to take a walk)", "Je fais une balade après le déjeuner."],
+    ["changer d'air", "to get a change of scenery", "Une balade, ça change d'air."],
+    ["davantage", "more", "Il faut bouger davantage."],
+    ["adopter une habitude", "to develop a habit", "Je veux adopter une nouvelle habitude."],
+    ["un emploi du temps", "a schedule", "Mon emploi du temps est chargé."],
+    ["l'essentiel", "the main thing", "L'essentiel, c'est de commencer."],
+    ["à mon avis…", "in my opinion", "À mon avis, la marche est bonne pour la santé."],
+    ["je pense que…", "I think that", "Je pense que c'est une bonne idée."],
+    ["par exemple…", "for example", "Par exemple, je marche au parc."],
+    ["cependant…", "however", "Il fait froid. Cependant, je vais marcher."],
+    ["parce que…", "because", "Je marche parce que j'aime l'air frais."]
+  ];
+
+  var deck = cards.slice(), i = 0;
+  var card = document.getElementById('fc-card');
+  var fr = document.getElementById('fc-fr');
+  var en = document.getElementById('fc-en');
+  var ex = document.getElementById('fc-ex');
+  var count = document.getElementById('fc-count');
+
+  function show() {
+    var c = deck[i];
+    fr.textContent = c[0];
+    en.textContent = c[1];
+    ex.textContent = c[2];
+    card.classList.remove('flipped');
+    count.textContent = (i + 1) + ' / ' + deck.length;
+  }
+  function go(step) {
+    i = (i + step + deck.length) % deck.length;
+    show();
+  }
+
+  card.addEventListener('click', function () { card.classList.toggle('flipped'); });
+  document.getElementById('fc-prev').addEventListener('click', function () { go(-1); });
+  document.getElementById('fc-next').addEventListener('click', function () { go(1); });
+  document.getElementById('fc-shuffle').addEventListener('click', function () {
+    for (var k = deck.length - 1; k > 0; k--) {
+      var j = Math.floor(Math.random() * (k + 1));
+      var t = deck[k]; deck[k] = deck[j]; deck[j] = t;
+    }
+    i = 0;
+    show();
+  });
+
+  show();
+})();
+</script>
 
 </body>
 </html>
