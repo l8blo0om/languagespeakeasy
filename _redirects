@@ -4,3 +4,6 @@
 /pro/curriculum    /pro-curriculum.html  200
 /course.html       /course            301!
 /course            /course.html       200
+
+# Private student page (unlisted; see students/jacob)
+/jacob            /students/jacob/index.html  200
