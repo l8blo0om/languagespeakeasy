@@ -612,38 +612,15 @@
   </section>
 
   <!-- ══════════════════════════════════════════════
-       FLASHCARDS  ·  LESSON 01 AND 02 WORDS
-       Lesson 01: the packet's "Vocabulaire utile" table and the expressions
-       on page 3. Lesson 02: the painting words, the colours and the shades. Add the next
-       lesson's words here as cards.
+       QUIZLET  ·  ALL THE WORDS SO FAR
+       One set: painting words, brushstrokes, colours and shades, museum,
+       weather and the lesson verbs. Add new words to the set, not to this page.
        ══════════════════════════════════════════════ -->
-  <section id="cards">
+  <section id="quizlet">
     <div class="how">
-      <h2>Flashcards · Lessons 01 and 02</h2>
-      <p>Tap a card to flip it. Say the French out loud before you flip, then check yourself.
-      Use Next to move on, and Shuffle for a new order.</p>
-      <div class="fc-wrap">
-        <button class="fc-card" id="fc-card" type="button" aria-label="Flashcard. Tap to flip.">
-          <span class="fc-inner">
-            <span class="fc-face fc-front">
-              <span class="fc-word" id="fc-fr"></span>
-              <span class="fc-hint">tap to flip</span>
-            </span>
-            <span class="fc-face fc-back">
-              <span class="fc-en" id="fc-en"></span>
-              <span class="fc-ex" id="fc-ex"></span>
-            </span>
-          </span>
-        </button>
-        <div class="fc-bar">
-          <button type="button" id="fc-prev">← Prev</button>
-          <span class="fc-count" id="fc-count" aria-live="polite"></span>
-          <button type="button" id="fc-next">Next →</button>
-        </div>
-        <div class="fc-bar" style="justify-content:center">
-          <button type="button" id="fc-shuffle">Shuffle</button>
-        </div>
-      </div>
+      <h2>Practise your words on Quizlet</h2>
+      <p>Every word we have worked on is in one set: painting words, brushstrokes, colours and shades, the museum, the weather and the verbs. Try Learn and Match, in either direction. Say the French out loud before you check.</p>
+      <p><a class="accent" href="https://quizlet.com/1242341743/speak-easy-french-painting-colours-weather-verbs-flash-cards/" target="_blank" rel="noopener noreferrer">Open the Quizlet set</a></p>
     </div>
   </section>
 
@@ -854,93 +831,7 @@
   <p class="priv">This page is private and unlisted. It isn't linked from the site or shown in search results.</p>
 </footer>
 
-<script>
-(function () {
-  var cards = [
-    ["une journée bien remplie", "a busy day", "Ma semaine a été bien remplie."],
-    ["ralentir", "to slow down", "Je dois ralentir un peu."],
-    ["une balade", "a walk (se promener: to take a walk)", "Je fais une balade après le déjeuner."],
-    ["changer d'air", "to get a change of scenery", "Une balade, ça change d'air."],
-    ["davantage", "more", "Il faut bouger davantage."],
-    ["adopter une habitude", "to develop a habit", "Je veux adopter une nouvelle habitude."],
-    ["un emploi du temps", "a schedule", "Mon emploi du temps est chargé."],
-    ["l'essentiel", "the main thing", "L'essentiel, c'est de commencer."],
-    ["à mon avis…", "in my opinion", "À mon avis, la marche est bonne pour la santé."],
-    ["je pense que…", "I think that", "Je pense que c'est une bonne idée."],
-    ["par exemple…", "for example", "Par exemple, je marche au parc."],
-    ["cependant…", "however", "Il fait froid. Cependant, je vais marcher."],
-    ["parce que…", "because", "Je marche parce que j'aime l'air frais."],
-    ["un tableau", "a painting", "Ce tableau est très beau."],
-    ["un peintre", "a painter", "Edgar Degas est un peintre français."],
-    ["une danseuse", "a dancer", "Une danseuse répète tous les matins."],
-    ["les coulisses", "the wings, backstage", "Les danseuses attendent dans les coulisses."],
-    ["un rideau", "a curtain", "Le rideau s'ouvre à huit heures."],
-    ["la lumière", "light", "La lumière est douce ce soir."],
-    ["le mouvement", "movement", "Il y a beaucoup de mouvement dans ce tableau."],
-    ["la grâce", "grace", "Elle danse avec grâce."],
-    ["l'intimité", "intimacy, privacy", "On a l'impression d'entrer dans leur intimité."],
-    ["une toile", "a canvas", "Le peintre travaille sur une toile."],
-    ["exposer", "to display, to exhibit", "Le musée expose ce tableau."],
-    ["regarder", "to look at", "Je regarde le tableau pendant longtemps."],
-    ["se reposer", "to rest", "Les danseuses se reposent entre deux répétitions."],
-    ["Je trouve que…", "I find that…", "Je trouve que ce tableau est très calme."],
-    ["rose", "pink", "Une jupe rose."],
-    ["vert", "green", "Une robe verte."],
-    ["noir", "black", "Un chat noir."],
-    ["clair / foncé", "light / dark", "Une couleur claire, une couleur foncée."],
-    ["rouge", "red", "Une voiture rouge."],
-    ["bleu / bleue", "blue", "Le ciel est bleu."],
-    ["jaune", "yellow", "Le soleil est jaune."],
-    ["orange", "orange (invariable)", "Une jupe orange."],
-    ["violet / violette", "purple", "Une fleur violette."],
-    ["blanc / blanche", "white", "Une tasse blanche."],
-    ["gris / grise", "grey", "Un ciel gris."],
-    ["marron", "brown (invariable)", "Des chaussures marron."],
-    ["beige", "beige (invariable)", "Un pull beige."],
-    ["doré / dorée", "gold, golden", "Une lumière dorée."],
-    ["pâle", "pale", "Un rose pâle."],
-    ["vif / vive", "bright, vivid", "Un rouge vif."],
-    ["sombre", "dark, gloomy", "Une pièce sombre."],
-    ["un bleu clair", "light blue", "Une chemise bleu clair."],
-    ["un vert foncé", "dark green", "Une porte vert foncé."],
-    ["un rose pâle", "pale pink", "Une robe rose pâle."]
-  ];
 
-  var deck = cards.slice(), i = 0;
-  var card = document.getElementById('fc-card');
-  var fr = document.getElementById('fc-fr');
-  var en = document.getElementById('fc-en');
-  var ex = document.getElementById('fc-ex');
-  var count = document.getElementById('fc-count');
-
-  function show() {
-    var c = deck[i];
-    fr.textContent = c[0];
-    en.textContent = c[1];
-    ex.textContent = c[2];
-    card.classList.remove('flipped');
-    count.textContent = (i + 1) + ' / ' + deck.length;
-  }
-  function go(step) {
-    i = (i + step + deck.length) % deck.length;
-    show();
-  }
-
-  card.addEventListener('click', function () { card.classList.toggle('flipped'); });
-  document.getElementById('fc-prev').addEventListener('click', function () { go(-1); });
-  document.getElementById('fc-next').addEventListener('click', function () { go(1); });
-  document.getElementById('fc-shuffle').addEventListener('click', function () {
-    for (var k = deck.length - 1; k > 0; k--) {
-      var j = Math.floor(Math.random() * (k + 1));
-      var t = deck[k]; deck[k] = deck[j]; deck[j] = t;
-    }
-    i = 0;
-    show();
-  });
-
-  show();
-})();
-</script>
 
 </body>
 </html>
